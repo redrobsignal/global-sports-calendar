@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Sports Calendar 2026 | India Prediction Platform Guide</title>
+<style>
+  :root {
+    --primary: #1A3C5E;
+    --accent: #E63946;
+    --orange: #FF6B00;
+    --gold: #F4A261;
+    --green: #2A9D8F;
+    --light-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --muted: #64748B;
+    --tier1: #22C55E;
+    --tier2: #F59E0B;
+    --tier3: #94A3B8;
+    --legal: #EF4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--light-bg); color: var(--text); }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #1A3C5E 0%, #2E6DA4 50%, #1A3C5E 100%); padding: 18px 24px; }
+  .header h1 { color: #FFF; font-size: 1.35rem; font-weight: 700; }
+  .header p { color: rgba(255,255,255,0.75); font-size: 0.8rem; margin-top: 4px; }
+  .header-stats { display: flex; gap: 20px; margin-top: 12px; flex-wrap: wrap; }
+  .stat-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 4px 14px; color: #FFF; font-size: 0.78rem; }
+  .stat-pill strong { color: var(--gold); }
+
+  /* TABS */
+  .nav-tabs { background: var(--primary); display: flex; gap: 4px; padding: 0 24px; overflow-x: auto; }
+  .nav-tab { padding: 10px 18px; color: rgba(255,255,255,0.65); cursor: pointer; font-size: 0.82rem; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s; }
+  .nav-tab:hover { color: #FFF; }
+  .nav-tab.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 1400px; margin: 0 auto; padding: 20px 16px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* CALENDAR VIEW */
+  .cal-controls { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .cal-controls h2 { font-size: 1.1rem; color: var(--primary); }
+  .month-btn { background: var(--primary); color: #FFF; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; }
+  .month-btn:hover { background: #2E6DA4; }
+  .month-btn.active { background: var(--accent); }
+  .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filter-select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; background: #FFF; }
+
+  .cal-grid { display: grid; gap: 12px; }
+  .day-group { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+  .day-header { background: var(--primary); color: #FFF; padding: 8px 14px; font-size: 0.82rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .day-events { padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .event-card { border-radius: 8px; padding: 10px 12px; cursor: pointer; border: 1px solid transparent; flex: 1; min-width: 240px; max-width: 380px; transition: all 0.2s; position: relative; }
+  .event-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+  .event-card.cricket { background: #FFF7ED; border-color: #FDBA74; }
+  .event-card.football { background: #F0FDF4; border-color: #86EFAC; }
+  .event-card.tennis { background: #EFF6FF; border-color: #93C5FD; }
+  .event-card.motorsport { background: #FFF1F2; border-color: #FDA4AF; }
+  .event-card.multisport { background: #F5F3FF; border-color: #C4B5FD; }
+  .event-card.kabaddi { background: #FFFBEB; border-color: #FCD34D; }
+  .event-card.chess { background: #F0FDF4; border-color: #6EE7B7; }
+  .event-card.esports { background: #FDF4FF; border-color: #E879F9; }
+  .event-card.badminton { background: #ECFEFF; border-color: #67E8F9; }
+  .event-card.other { background: #F8FAFC; border-color: #CBD5E1; }
+
+  .event-sport-tag { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .event-name { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .event-meta { font-size: 0.74rem; color: var(--muted); }
+  .event-india-badge { position: absolute; top: 8px; right: 8px; }
+  .india-score { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 0.68rem; font-weight: 700; }
+  .india-score.high { background: #DCFCE7; color: #166534; }
+  .india-score.medium { background: #FEF3C7; color: #92400E; }
+  .india-score.low { background: #F1F5F9; color: #475569; }
+  .india-score.caution { background: #FEE2E2; color: #991B1B; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #FFF; border-radius: 14px; max-width: 800px; width: 100%; max-height: 88vh; overflow-y: auto; }
+  .modal-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #FFF; z-index: 1; }
+  .modal-header h2 { font-size: 1.1rem; color: var(--primary); }
+  .modal-header .sport-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; margin-bottom: 4px; }
+  .close-btn { float: right; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
+  .modal-body { padding: 18px 20px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .stat-box { background: var(--light-bg); border-radius: 8px; padding: 12px 14px; border: 1px solid var(--border); }
+  .stat-box label { font-size: 0.7rem; color: var(--muted); font-weight: 600; text-transform: uppercase; display: block; margin-bottom: 4px; }
+  .stat-box value { font-size: 1rem; font-weight: 700; color: var(--primary); }
+  .stat-box value.accent { color: var(--accent); }
+  .stat-box value.green { color: var(--green); }
+  .info-section { margin-bottom: 16px; }
+  .info-section h3 { font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 2px solid var(--border); }
+  .info-row { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px solid #F1F5F9; font-size: 0.82rem; }
+  .info-row .lbl { font-weight: 600; color: var(--muted); min-width: 160px; flex-shrink: 0; }
+  .info-row .val { color: var(--text); }
+  .tier-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; }
+  .tier1 { background: #DCFCE7; color: #166534; }
+  .tier2 { background: #FEF3C7; color: #92400E; }
+  .tier3 { background: #F1F5F9; color: #475569; }
+  .tier-caution { background: #FEE2E2; color: #991B1B; }
+  .market-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .market-tag { background: #EFF6FF; color: #1E40AF; padding: 3px 9px; border-radius: 12px; font-size: 0.72rem; border: 1px solid #BFDBFE; }
+  .legal-box { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 8px; padding: 12px 14px; margin-top: 12px; }
+  .legal-box.safe { background: #F0FDF4; border-color: #BBF7D0; }
+  .legal-box.caution { background: #FEF2F2; border-color: #FECACA; }
+  .legal-box h4 { font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+
+  /* SPORTS DATABASE */
+  .sports-db { display: grid; gap: 10px; }
+  .sport-row { background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: all 0.18s; }
+  .sport-row:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(26,60,94,0.1); }
+  .sport-rank { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }
+  .sport-rank.gold { background: #D97706; }
+  .sport-rank.silver { background: #9CA3AF; }
+  .sport-rank.bronze { background: #CD7F32; }
+  .sport-info { flex: 1; }
+  .sport-info h3 { font-size: 0.9rem; font-weight: 600; }
+  .sport-info p { font-size: 0.75rem; color: var(--muted); }
+  .sport-scores { display: flex; gap: 20px; align-items: center; flex-shrink: 0; }
+  .score-item { text-align: center; }
+  .score-item .val { font-size: 1rem; font-weight: 700; }
+  .score-item .lbl { font-size: 0.65rem; color: var(--muted); }
+  .score-item .val.green { color: #22C55E; }
+  .score-item .val.orange { color: #F59E0B; }
+  .score-item .val.red { color: #EF4444; }
+
+  /* RANKINGS */
+  .rankings-table { width: 100%; border-collapse: collapse; }
+  .rankings-table th { background: var(--primary); color: #FFF; padding: 10px 12px; font-size: 0.78rem; text-align: left; }
+  .rankings-table td { padding: 9px 12px; font-size: 0.8rem; border-bottom: 1px solid var(--border); }
+  .rankings-table tr:hover td { background: #F8FAFC; }
+  .audience-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 3px; width: 100%; }
+  .audience-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+  /* LEGAL */
+  .legal-section { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; overflow: hidden; }
+  .legal-section-header { background: #8B0000; color: #FFF; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; }
+  .legal-section-body { padding: 14px 16px; }
+  .legal-row { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid #FEF2F2; font-size: 0.82rem; }
+  .legal-row:last-child { border-bottom: none; }
+  .legal-row .lbl { font-weight: 600; color: #991B1B; min-width: 200px; flex-shrink: 0; }
+
+  /* SEARCH */
+  .search-box { width: 100%; padding: 10px 14px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; outline: none; }
+  .search-box:focus { border-color: var(--primary); }
+
+  /* TOOLTIP */
+  .tooltip { background: var(--primary); color: #FFF; padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; }
+
+  /* PREDICTION MATRIX */
+  .pred-grid { display: grid; gap: 12px; }
+  .pred-card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); padding: 14px 16px; transition: all 0.18s; cursor: pointer; }
+  .pred-card:hover { border-color: var(--primary); box-shadow: 0 3px 10px rgba(26,60,94,0.1); }
+  .pred-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .pred-sport-name { font-size: 0.92rem; font-weight: 700; color: var(--primary); }
+  .pred-score-circle { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; flex-shrink: 0; }
+  .pred-score-circle.excellent { background: #DCFCE7; color: #166534; border: 3px solid #22C55E; }
+  .pred-score-circle.good { background: #FEF3C7; color: #92400E; border: 3px solid #F59E0B; }
+  .pred-score-circle.fair { background: #F1F5F9; color: #475569; border: 3px solid #94A3B8; }
+  .pred-score-circle.caution { background: #FEE2E2; color: #991B1B; border: 3px solid #EF4444; }
+  .factor-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .factor-bar-item { font-size: 0.72rem; }
+  .factor-bar-item .f-label { color: var(--muted); margin-bottom: 2px; }
+  .factor-bar-item .f-bar { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .factor-bar-item .f-fill { height: 100%; border-radius: 3px; }
+  .f-fill.v1 { background: #3B82F6; }
+  .f-fill.v2 { background: #10B981; }
+  .f-fill.v3 { background: #F59E0B; }
+  .f-fill.v4 { background: #EC4899; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .event-card { min-width: 100%; }
+    .sport-scores { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌍 Global Sports Calendar 2026 &nbsp;|&nbsp; India Prediction Platform Intelligence Suite</h1>
+  <p>June 1 – December 31, 2026 &nbsp;·&nbsp; 100 Sports &nbsp;·&nbsp; India-Centric View &nbsp;·&nbsp; Free-to-Play Compliant (India Online Gaming Act 2025)</p>
+  <div class="header-stats">
+    <span class="stat-pill">🏟️ <strong>100</strong> Sports Catalogued</span>
+    <span class="stat-pill">📅 <strong>450+</strong> Events (Jun–Dec 2026)</span>
+    <span class="stat-pill">🇮🇳 <strong>678M</strong> India Sports Audience</span>
+    <span class="stat-pill">🏏 Cricket <strong>90%</strong> India Viewership Share</span>
+    <span class="stat-pill">🎮 Esports <strong>40%</strong> YoY Growth India</span>
+    <span class="stat-pill">📺 JioHotstar <strong>500M+</strong> Active Users</span>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showPanel('calendar')">📅 Calendar (Jun–Dec 2026)</div>
+  <div class="nav-tab" onclick="showPanel('predictions')">🎯 Prediction Suitability</div>
+  <div class="nav-tab" onclick="showPanel('rankings')">🇮🇳 India Viewership Top 50</div>
+  <div class="nav-tab" onclick="showPanel('sports')">📋 Sports Database</div>
+  <div class="nav-tab" onclick="showPanel('legal')">⚖️ Legal Framework</div>
+</div>
+
+<!-- ══════════════ CALENDAR PANEL ══════════════ -->
+<div id="panel-calendar" class="panel active">
+<div class="container">
+  <div class="cal-controls">
+    <h2>Global Sports Events Calendar</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="month-btn active" onclick="filterMonth('all',this)">All</button>
+      <button class="month-btn" onclick="filterMonth('June',this)">Jun</button>
+      <button class="month-btn" onclick="filterMonth('July',this)">Jul</button>
+      <button class="month-btn" onclick="filterMonth('August',this)">Aug</button>
+      <button class="month-btn" onclick="filterMonth('September',this)">Sep</button>
+      <button class="month-btn" onclick="filterMonth('October',this)">Oct</button>
+      <button class="month-btn" onclick="filterMonth('November',this)">Nov</button>
+      <button class="month-btn" onclick="filterMonth('December',this)">Dec</button>
+    </div>
+  </div>
+  <div class="filter-row">
+    <select class="filter-select" onchange="filterCategory(this.value)">
+      <option value="">All Categories</option>
+      <option value="cricket">Cricket</option>
+      <option value="football">Football</option>
+      <option value="tennis">Tennis</option>
+      <option value="motorsport">Motorsport</option>
+      <option value="multisport">Multi-Sport</option>
+      <option value="kabaddi">Kabaddi</option>
+      <option value="chess">Chess</option>
+      <option value="esports">Esports</option>
+      <option value="badminton">Badminton</option>
+    </select>
+    <select class="filter-select" onchange="filterIndia(this.value)">
+      <option value="">All India Interest</option>
+      <option value="high">High Interest (8-10)</option>
+      <option value="medium">Medium Interest (5-7)</option>
+      <option value="low">Low Interest (1-4)</option>
+    </select>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+</div>
+</div>
+
+<!-- ══════════════ PREDICTIONS PANEL ══════════════ -->
+<div id="panel-predictions" class="panel">
+<div class="container">
+  <h2 style="color:var(--primary);margin-bottom:4px">Prediction Platform Suitability Matrix</h2>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Scored across 4 factors: India Viewership · Prediction Complexity · Frequency · Market Competition. Total /100</p>
+  <div class="pred-grid" id="predGrid"></div>
+</div>
+</div>
+
+<!-- ══════════════ RANKINGS PANEL ══════════════ -->
+<div id="panel-rankings" class="panel">
+<div class="container">
+  <h2 style="color:var(--primary);margin-bottom:4px">India Sports Viewership – Top 50 Rankings</h2>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:4px">Source: Ormax Media Sports Audience Study (Nov 2023–Jan 2024, N=12,000, Urban + Rural India)</p>
+  <p style="font-size:0.8rem;color:var(--muted);margin-bottom:16px">Total India Sports Audience: <strong>678 Million</strong> | India Population 2026 est: <strong>1.44 Billion</strong></p>
+  <input type="text" class="search-box" placeholder="Search sports..." oninput="searchRankings(this.value)">
+  <div style="overflow-x:auto">
+  <table class="rankings-table" id="rankTable">
+    <thead><tr>
+      <th>Rank</th><th>Sport</th><th>Category</th><th>India Audience (Mn)</th>
+      <th>% of 678M</th><th>TV Viewership</th><th>Key India Channel(s)</th>
+      <th>Prediction Viability</th><th>India Stars</th>
+    </tr></thead>
+    <tbody id="rankBody"></tbody>
+  </table>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ SPORTS DB PANEL ══════════════ -->
+<div id="panel-sports" class="panel">
+<div class="container">
+  <h2 style="color:var(--primary);margin-bottom:4px">Global Sports Master Database – Top 100</h2>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Click any sport for detailed 360° analysis</p>
+  <input type="text" class="search-box" placeholder="Search sports by name or category..." oninput="searchSports(this.value)">
+  <div class="sports-db" id="sportsDb"></div>
+</div>
+</div>
+
+<!-- ══════════════ LEGAL PANEL ══════════════ -->
+<div id="panel-legal" class="panel">
+<div class="container">
+  <h2 style="color:#8B0000;margin-bottom:4px">India Online Gaming Legal Framework</h2>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Prediction Platform Compliance Guide | Promotion and Regulation of Online Gaming Act, 2025</p>
+  <div id="legalContent"></div>
+</div>
+</div>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════════
+
+const calendarEvents = [
+  {month:'June',start:'Jun 3',end:'Jun 18',name:'NBA Finals 2026',sport:'Basketball',category:'other',host:'USA',broadcast:'JioHotstar',india:5,pred:'Moderate',viewers:8,notes:'New York Knicks vs Thunder/Spurs; starts Jun 3 on ABC',
+   audience:'8 Mn India',channels:'JioHotstar NBA League Pass',prediction_markets:'Game winner, Top scorer, Total points, MVP pick',legal:'FULLY LEGAL',tier:'Tier 3',priority:'Month 6+'},
+  {month:'June',start:'Jun 5',end:'Jun 7',name:'F1 Monaco Grand Prix',sport:'Formula 1',category:'motorsport',host:'Monaco',broadcast:'JioHotstar, Star Sports',india:6,pred:'Moderate',viewers:12,notes:'Street circuit classic; Sprint not included at Monaco',
+   audience:'12 Mn India',channels:'JioHotstar (live); Star Sports (TV)',prediction_markets:'Race winner, Podium finisher, Fastest lap, Safety car lap count, Pole sitter',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Launch before Jun 5'},
+  {month:'June',start:'Jun 6',end:'Jun 10',name:'India vs Afghanistan – Test Match',sport:'Cricket',category:'cricket',host:'India',broadcast:'JioHotstar, Star Sports',india:9,pred:'High',viewers:180,notes:'Day-Night Test; India hosts at home venue',
+   audience:'180 Mn India',channels:'JioHotstar (exclusive digital); Star Sports 1, 2 (TV)',prediction_markets:'Match winner, Top run-scorer, Top wicket-taker, Total runs in innings, Method of dismissal, Partnership runs, Player of Match',legal:'FULLY LEGAL',tier:'Tier 1',priority:'LAUNCH DAY 1'},
+  {month:'June',start:'Jun 11',end:'Jul 19',name:'FIFA World Cup 2026',sport:'Football',category:'football',host:'USA / Canada / Mexico',broadcast:'Sony Sports, JioHotstar',india:9,pred:'High',viewers:350,notes:'48 teams, 104 matches, 39 days. Opening match Jun 11 Mexico vs South Africa at Azteca. Final Jul 19 at MetLife Stadium, New Jersey.',
+   audience:'350 Mn India (peak Final ~400 Mn)',channels:'Sony Sports Ten 1, Ten 2, Ten 3 (TV); JioHotstar + SonyLIV (digital)',prediction_markets:'Match result, Goalscorer (1st/anytime), Correct score, Assists, Yellow cards, Corners, Shots on target, Golden Boot, Golden Ball, Tournament winner, Group stage standings',legal:'FULLY LEGAL',tier:'Tier 1',priority:'LAUNCH WITH FIFA WC – JUN 11'},
+  {month:'June',start:'Jun 12',end:'Jul 5',name:'ICC Women\'s T20 World Cup 2026',sport:'Cricket (Women)',category:'cricket',host:'England & Wales',broadcast:'JioHotstar, Star Sports',india:8,pred:'High',viewers:95,notes:'ICC Women\'s T20 WC; India competing; Final Jul 5. Concurrent with FIFA WC.',
+   audience:'95 Mn India',channels:'JioHotstar (exclusive digital); Star Sports (TV)',prediction_markets:'Match winner, Top run-scorer, Top wicket-taker, Player of Match, Series winner, Player of Tournament',legal:'FULLY LEGAL',tier:'Tier 1',priority:'LAUNCH WITH ICC WC – JUN 12'},
+  {month:'June',start:'Jun 13',end:'Jun 20',name:'India vs Afghanistan – 3 ODIs',sport:'Cricket',category:'cricket',host:'India',broadcast:'JioHotstar, Star Sports',india:8,pred:'High',viewers:165,notes:'3 ODIs: Jun 13, Jun 17, Jun 20 at Indian venues',
+   audience:'165 Mn India per match',channels:'JioHotstar (exclusive digital); Star Sports 1, 2 (TV)',prediction_markets:'Match winner, Top scorer, Top wicket-taker, Player of Match, Total run range, Method of dismissal, Opening partnership runs',legal:'FULLY LEGAL',tier:'Tier 1',priority:'LAUNCH DAY 1'},
+  {month:'June',start:'Jun 16',end:'Jun 20',name:'Royal Ascot Horse Racing',sport:'Horse Racing',category:'other',host:'England, UK',broadcast:'Eurosport India (limited)',india:3,pred:'LEGAL CAUTION',viewers:2,notes:'Premium horse racing. LEGAL CAUTION: Any prediction platform element requires specialist legal review in India.',
+   audience:'2 Mn India',channels:'Eurosport India (limited coverage)',prediction_markets:'⚠️ Race winner prediction has historical betting association in India. Consult legal counsel before inclusion.',legal:'⚠️ HIGH LEGAL RISK – consult specialist gaming lawyer before inclusion',tier:'Caution',priority:'DO NOT LAUNCH without legal sign-off'},
+  {month:'June',start:'Jun 18',end:'Jun 21',name:'US Open Golf 2026 (Shinnecock Hills)',sport:'Golf',category:'other',host:'Southampton, New York, USA',broadcast:'Star Sports, Sony Sports',india:5,pred:'Moderate',viewers:8,notes:'2026 US Open at Shinnecock Hills Golf Club. Practice rounds Jun 15-17.',
+   audience:'8 Mn India (HNI-dominant audience)',channels:'Star Sports; Sony Sports Ten 1 (TV); SonyLIV (digital)',prediction_markets:'Tournament winner, Round leader, Cut survival, Top 10 finisher, Hole-in-one prediction, First-round leader',legal:'FULLY LEGAL',tier:'Tier 3',priority:'Month 6+ (niche HNI segment)'},
+  {month:'June',start:'Jun 29',end:'Jul 12',name:'Wimbledon Championships 2026',sport:'Tennis',category:'tennis',host:'All England Club, London',broadcast:'Sony Sports, Star Sports',india:7,pred:'High',viewers:50,notes:'2026 Wimbledon. Men\'s/Women\'s/Doubles/Juniors. Grass court Grand Slam.',
+   audience:'50 Mn India (peak Finals week ~60 Mn)',channels:'Sony Sports Ten 1, Ten 4 (TV); SonyLIV + JioHotstar (digital)',prediction_markets:'Match winner, Set scores (2-0/3-1/3-2), Ace count, Double faults, Break points converted, Game total, Grand Slam bracket, Player of Tournament',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Launch before Jun 29'},
+  {month:'July',start:'Jul 3',end:'Jul 28',name:'Tour de France 2026',sport:'Cycling',category:'other',host:'France',broadcast:'Eurosport India',india:3,pred:'Low',viewers:2,notes:'21 stages over 25 days. Very niche India audience.',
+   audience:'2 Mn India',channels:'Eurosport India',prediction_markets:'Stage winner, GC classification, Sprint points jersey, Mountains jersey',legal:'FULLY LEGAL',tier:'Not Recommended',priority:'SKIP – No India audience base'},
+  {month:'July',start:'Jul 5',end:'Jul 5',name:'ICC Women\'s T20 WC Final',sport:'Cricket (Women)',category:'cricket',host:'England, UK',broadcast:'JioHotstar, Star Sports',india:8,pred:'High',viewers:80,notes:'Final of ICC Women\'s T20 World Cup 2026.',
+   audience:'80 Mn India',channels:'JioHotstar (exclusive); Star Sports (TV)',prediction_markets:'Match winner, Player of Match, Top scorer, Top wicket-taker, Method of victory (runs/wickets)',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Active from Jun 12 launch'},
+  {month:'July',start:'Jul 9',end:'Jul 13',name:'F1 British Grand Prix (Silverstone)',sport:'Formula 1',category:'motorsport',host:'Silverstone, England',broadcast:'JioHotstar, Star Sports',india:6,pred:'Moderate',viewers:15,notes:'Sprint race weekend at Silverstone; one of the most popular F1 races globally.',
+   audience:'15 Mn India',channels:'JioHotstar (live); Star Sports (TV)',prediction_markets:'Sprint winner, Race winner, Fastest lap, Podium picks, Safety car appearance, Winner margin (seconds), DNF prediction',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Active from F1 launch'},
+  {month:'July',start:'Jul 19',end:'Jul 19',name:'FIFA World Cup Final 2026',sport:'Football',category:'football',host:'MetLife Stadium, East Rutherford, New Jersey',broadcast:'Sony Sports, JioHotstar',india:9,pred:'High',viewers:300,notes:'The biggest single sporting event on Earth. 48-team expansion means higher drama. India prime time = ~8:30 PM IST.',
+   audience:'300+ Mn India; Global: ~4-5 Billion',channels:'Sony Sports Ten 1, Ten 2, Ten 3 (TV); JioHotstar + SonyLIV (digital); DD Sports (free highlight)',prediction_markets:'Match winner, Goalscorer (1st/anytime), Correct score, Yellow cards, Corners, Extra time prediction, Penalty shootout prediction, Golden Boot winner, Player of Tournament',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Active from FIFA WC launch Jun 11'},
+  {month:'July',start:'Jul 23',end:'Aug 2',name:'Commonwealth Games Glasgow 2026',sport:'Multi-Sport',category:'multisport',host:'Glasgow, Scotland',broadcast:'DD Sports, JioHotstar, Star Sports',india:7,pred:'High',viewers:120,notes:'23rd Commonwealth Games. 10 sports, 215 events, 6 Para sports. Athletics, Swimming, Boxing, 3x3 Basketball, Cycling, Track Cycling, Gymnastics, Wrestling, Netball, Lawn Bowls.',
+   audience:'120 Mn India (cumulative across sports)',channels:'DD Sports (FTA free); JioHotstar (HD); Star Sports (selective coverage)',prediction_markets:'India medal count predictor, Event winners, Individual sport match predictor (Wrestling, Boxing, Athletics), Commonwealth champion picks',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Launch before Jul 23'},
+  {month:'July',start:'Jul 1',end:'Jul 31',name:'India Tour of England (T20Is & ODIs)',sport:'Cricket',category:'cricket',host:'England, UK',broadcast:'JioHotstar, Star Sports',india:9,pred:'High',viewers:170,notes:'Typically 5 T20Is + 3 ODIs. Exact dates TBC closer to season. England Test series had already taken place earlier.',
+   audience:'170 Mn India per match',channels:'JioHotstar (exclusive digital); Star Sports (TV)',prediction_markets:'Series winner, Individual match winner, Top scorer series, Top wicket-taker, Man of the Series pick, Individual match predictions (all standard cricket markets)',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Active from Day 1 launch'},
+  {month:'August',start:'Aug 1',end:'Sep 30',name:'India vs Sri Lanka – 2 Test Matches',sport:'Cricket',category:'cricket',host:'Sri Lanka',broadcast:'JioHotstar, Star Sports',india:9,pred:'High',viewers:140,notes:'World Test Championship cycle. 2 Tests in Sri Lanka, exact dates Aug-Sep TBC.',
+   audience:'140 Mn India',channels:'JioHotstar (exclusive); Star Sports (TV)',prediction_markets:'Match result (Win/Loss/Draw), Top scorer, Top wicket-taker, Series winner, Innings total run range, Player of Match',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Active from Day 1 launch'},
+  {month:'August',start:'Aug 23',end:'Sep 13',name:'US Open Tennis 2026',sport:'Tennis',category:'tennis',host:'Flushing Meadows, New York, USA',broadcast:'Sony Sports, Star Sports',india:7,pred:'High',viewers:42,notes:'4th and final Grand Slam of the year. Hard court. 3-week tournament.',
+   audience:'42 Mn India (peak ~60 Mn Final weekend)',channels:'Sony Sports Ten 1, Ten 2 (TV); SonyLIV + JioHotstar (digital)',prediction_markets:'Match winner, Set scores, Aces, Double faults, Break points, Tournament bracket, Golden Set prediction, Tie-break winner',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Active from Tennis launch'},
+  {month:'September',start:'Sep 9',end:'Jan 10 2027',name:'NFL Season 2026 Begins',sport:'American Football',category:'other',host:'USA',broadcast:'NFL Game Pass (OTT)',india:2,pred:'Low',viewers:3,notes:'NFL regular season opener Sep 9, 2026 (Wednesday). Seahawks vs Patriots. Season runs until Jan 10, 2027.',
+   audience:'3 Mn India (niche growing fanbase)',channels:'NFL Game Pass OTT only; no India TV deal currently',prediction_markets:'Game winner, MVP prediction, Touchdown scorer, Point spread, Super Bowl champion pick',legal:'FULLY LEGAL',tier:'Not Recommended for now',priority:'SKIP – launch when India fan base >10Mn'},
+  {month:'September',start:'Sep 11',end:'Sep 13',name:'F1 Madrid Grand Prix',sport:'Formula 1',category:'motorsport',host:'Madrid, Spain',broadcast:'JioHotstar, Star Sports',india:6,pred:'Moderate',viewers:12,notes:'New Madrid street circuit for 2026 season.',
+   audience:'12 Mn India',channels:'JioHotstar (live); Star Sports (TV)',prediction_markets:'Race winner, Fastest lap, Safety car, DNF, Podium picks, Sprint winner',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Active from F1 launch'},
+  {month:'September',start:'Sep 19',end:'Oct 4',name:'Asian Games 2026 (Aichi-Nagoya, Japan)',sport:'Multi-Sport',category:'multisport',host:'Aichi Prefecture & Nagoya, Japan',broadcast:'DD Sports, JioHotstar, Star Sports',india:9,pred:'High',viewers:220,notes:'41 sports, 461 events, 68 disciplines. Biggest multi-sport event for India this period. Cricket, Kabaddi, Chess, Athletics, Hockey, Badminton, Shooting, Wrestling – all featuring India. Opening ceremony Sep 19.',
+   audience:'220 Mn India (cumulative)',channels:'DD Sports (FTA – primary; widest reach); JioHotstar (HD digital); Star Sports (selected events TV)',prediction_markets:'India total medal count predictor, India gold medal count, Event winner per sport, India team results (Cricket, Kabaddi, Hockey), Individual sport outcomes (Chess, Badminton, Wrestling, Shooting)',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Launch before Sep 19 – CRITICAL EVENT'},
+  {month:'October',start:'Oct 1',end:'Nov 30',name:'India Tour of New Zealand (Full Series)',sport:'Cricket',category:'cricket',host:'New Zealand',broadcast:'JioHotstar, Star Sports',india:9,pred:'High',viewers:130,notes:'2 Tests, 3 ODIs, 5 T20Is across Oct-Nov 2026. World Test Championship cycle.',
+   audience:'130 Mn India',channels:'JioHotstar (exclusive); Star Sports (TV)',prediction_markets:'Full tour winner (each format), Series predictor, Individual match markets, Player performance (all standard cricket markets)',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Active from Day 1 launch'},
+  {month:'October',start:'Oct 15',end:'Nov 15',name:'Rugby League World Cup 2026',sport:'Rugby League',category:'other',host:'Australia, New Zealand, Papua New Guinea',broadcast:'Sony Sports',india:2,pred:'Low',viewers:2,notes:'Men\'s, Women\'s & Wheelchair Rugby League WC. No India relevance.',
+   audience:'2 Mn India',channels:'Sony Sports (limited)',prediction_markets:'Tournament winner (no India engagement)',legal:'FULLY LEGAL',tier:'Not Recommended',priority:'SKIP – No India audience'},
+  {month:'October',start:'Oct 31',end:'Nov 13',name:'Youth Olympic Games – Dakar 2026',sport:'Multi-Sport',category:'multisport',host:'Dakar, Senegal',broadcast:'DD Sports, JioHotstar',india:5,pred:'Moderate',viewers:15,notes:'First Olympic event on African soil. India youth teams participating across multiple sports.',
+   audience:'15 Mn India',channels:'DD Sports (FTA); JioHotstar',prediction_markets:'India medal count, Indian athlete predictions in key sports',legal:'FULLY LEGAL',tier:'Tier 3',priority:'Month 6+'},
+  {month:'October',start:'Oct 1',end:'Nov 30',name:'Pro Kabaddi League Season 13',sport:'Kabaddi',category:'kabaddi',host:'India (Multiple Cities)',broadcast:'Star Sports, DD Sports',india:9,pred:'High',viewers:350,notes:'India\'s 2nd most-watched domestic league after IPL. ~132 matches over 2 months. 12 franchises. Daily double-headers. Prime time 7:30 PM and 9:30 PM IST.',
+   audience:'350 Mn India per season cumulative',channels:'Star Sports 1, 2 (TV); DD Sports (FTA partial); JioHotstar (streaming)',prediction_markets:'Match winner, Top raider of match, Top defender of match, Super raid prediction, Raid success rate, Total raid points in match, Series champion, Player of Season',legal:'FULLY LEGAL',tier:'Tier 1',priority:'LAUNCH DAY 1 – core India product'},
+  {month:'October',start:'Oct 1',end:'Nov 30',name:'BWF World Tour Finals & World Championships',sport:'Badminton',category:'badminton',host:'Various International Venues',broadcast:'Star Sports, JioHotstar',india:7,pred:'High',viewers:55,notes:'BWF World Championships + World Tour Finals. Sindhu, Lakshya Sen, HS Prannoy competing.',
+   audience:'55 Mn India',channels:'Star Sports; JioHotstar',prediction_markets:'Match winner, Game scores (21-x/x-21), Tournament champion, Indian player advancement round predictor',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Launch within 3 months'},
+  {month:'November',start:'Nov 1',end:'Nov 30',name:'VALORANT Champions 2026',sport:'Esports',category:'esports',host:'TBC – Major Global Venue',broadcast:'JioHotstar, YouTube, Twitch, Loco India',india:7,pred:'High',viewers:40,notes:'VALORANT\'s annual World Championship. India esports community 40% YoY growth. 18-28 age group dominant.',
+   audience:'40 Mn India streaming views',channels:'JioHotstar (licensed); YouTube (free); Twitch; Loco India',prediction_markets:'Tournament winner, Match winner, MVP of match, First blood prediction, Eco-round win, Map pick/ban predictor, Indian team qualifier results',legal:'FULLY LEGAL (Skill-based)',tier:'Tier 1',priority:'LAUNCH DAY 1 – core youth product'},
+  {month:'November',start:'Nov 1',end:'Nov 30',name:'FIDE Chess Grand Prix / Indian Events',sport:'Chess',category:'chess',host:'TBC International',broadcast:'YouTube, Chess.com, ChessBase India',india:7,pred:'High',viewers:35,notes:'FIDE Grand Prix with Gukesh, Pragg, Arjun Erigaisi. India dominant in world chess.',
+   audience:'35 Mn India digital viewers',channels:'YouTube (Chess24, ChessBase India); Chess.com app',prediction_markets:'Match result (Win/Draw/Loss), Move count prediction, Opening theory prediction (ECO code), Result method (resign/checkmate/time/draw), Tournament leaderboard predictor',legal:'FULLY LEGAL (Pure skill)',tier:'Tier 2',priority:'Launch within 3 months'},
+  {month:'November',start:'Nov 20',end:'Nov 23',name:'F1 Las Vegas Grand Prix',sport:'Formula 1',category:'motorsport',host:'Las Vegas Strip, Nevada, USA',broadcast:'JioHotstar, Star Sports',india:6,pred:'Moderate',viewers:14,notes:'Night race on Las Vegas Strip. Very popular with younger F1 fans globally.',
+   audience:'14 Mn India',channels:'JioHotstar (live 4K); Star Sports (TV)',prediction_markets:'Race winner, Fastest lap, Safety car laps, DNF count, Night race weather impact, Podium picks',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Active from F1 launch'},
+  {month:'December',start:'Dec 1',end:'Dec 31',name:'India Hosts Sri Lanka – 3 ODIs + 3 T20Is',sport:'Cricket',category:'cricket',host:'India (Multiple Home Venues)',broadcast:'JioHotstar, Star Sports',india:9,pred:'High',viewers:165,notes:'Holiday season home cricket. High viewership. 6 matches across December.',
+   audience:'165 Mn India per match',channels:'JioHotstar (exclusive digital); Star Sports 1, 2, 3 (TV)',prediction_markets:'Series winner (ODIs + T20Is separately), Match winner, Top scorer, Top wicket-taker, Player of Match, Man of Series, Method of dismissal',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Active from Day 1'},
+  {month:'December',start:'Dec 4',end:'Dec 6',name:'F1 Abu Dhabi Grand Prix (Season Finale)',sport:'Formula 1',category:'motorsport',host:'Yas Marina Circuit, Abu Dhabi, UAE',broadcast:'JioHotstar, Star Sports',india:7,pred:'Moderate',viewers:20,notes:'Season finale. Could be championship decider. Yas Marina twilight race.',
+   audience:'20 Mn India',channels:'JioHotstar (4K live); Star Sports (TV)',prediction_markets:'Race winner, Season champion decider, Fastest lap, Podium, Final standings predictor, Drivers Championship winner',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Active from F1 launch'},
+  {month:'December',start:'Dec 1',end:'Dec 31',name:'FIDE World Rapid & Blitz Championships 2026',sport:'Chess',category:'chess',host:'TBC',broadcast:'YouTube, Chess.com, ChessBase India',india:7,pred:'High',viewers:30,notes:'End of year prestige chess. India expected to dominate. Gukesh, Pragg, Arjun Erigaisi all competing.',
+   audience:'30 Mn India digital viewers',channels:'YouTube (free); Chess.com app; ChessBase India channel',prediction_markets:'World Champion pick (Rapid), World Champion pick (Blitz), Daily round results, India player advancement predictor',legal:'FULLY LEGAL',tier:'Tier 2',priority:'Active from Chess launch'},
+  {month:'December',start:'Dec 25',end:'Dec 25',name:'NBA Christmas Day Games 2026',sport:'Basketball',category:'other',host:'USA',broadcast:'JioHotstar',india:4,pred:'Moderate',viewers:6,notes:'Traditional NBA Christmas showcase games. 5 marquee matchups.',
+   audience:'6 Mn India',channels:'JioHotstar NBA League Pass',prediction_markets:'Game winner, Top scorer, Triple-double prediction, Blowout/close game',legal:'FULLY LEGAL',tier:'Tier 3',priority:'Active from Basketball launch'},
+  {month:'December',start:'Dec 25',end:'Dec 30',name:'Boxing Day International Cricket',sport:'Cricket',category:'cricket',host:'Australia / South Africa / West Indies',broadcast:'JioHotstar, Star Sports',india:8,pred:'High',viewers:120,notes:'Boxing Day Test traditions. India fans follow global cricket calendar. Australia vs England, SA, or WI.',
+   audience:'120 Mn India',channels:'JioHotstar (exclusive); Star Sports (TV)',prediction_markets:'Match result, Top scorer, Top wicket-taker, Test match outcome, Session-by-session predictions',legal:'FULLY LEGAL',tier:'Tier 1',priority:'Active from Day 1'}
+];
+
+const predData = [
+  {rank:1,sport:'Cricket (IPL & International)',f1:25,f2:25,f3:25,f4:21,total:96,tier:'Tier 1',markets:['Match winner','Top batsman','Top bowler','Total runs','Wickets in over','Partnership runs','Method of dismissal','Man of Match'],formats:['Fantasy XI','Match predictor','Over-by-over','Series predictor'],legal:'FULLY LEGAL (Free-to-play skill game under Online Gaming Act 2025)',priority:'LAUNCH DAY 1'},
+  {rank:2,sport:'Kabaddi (PKL + International)',f1:21,f2:22,f3:25,f4:25,total:93,tier:'Tier 1',markets:['Match winner','Top raider','Top defender','Total raid points','Super raids in match','Tackle success rate','Series champion'],formats:['Match predictor','Raider of Match','Tackle Master','Series champion'],legal:'FULLY LEGAL',priority:'LAUNCH DAY 1'},
+  {rank:3,sport:'Football (FIFA WC 2026 + ISL)',f1:22,f2:24,f3:24,f4:18,total:88,tier:'Tier 1',markets:['Match result','1st goalscorer','Correct score','Assists','Yellow cards','Corners','Tournament winner','Golden Boot'],formats:['Tournament bracket','Match predictor','Goal scorer pick','Golden Boot predictor'],legal:'FULLY LEGAL',priority:'LAUNCH WITH FIFA WC – JUN 11'},
+  {rank:4,sport:'Esports (BGMI, VALORANT, CS2)',f1:18,f2:24,f3:25,f4:20,total:87,tier:'Tier 1',markets:['Match winner','MVP player','First kill','Total kills','Round score','Tournament bracket','Map winner'],formats:['Tournament bracket','Player performance picker','Kill count predictor'],legal:'FULLY LEGAL (Pure skill-based)',priority:'LAUNCH DAY 1'},
+  {rank:5,sport:'Cricket – Women (ICC Events)',f1:18,f2:23,f3:20,f4:24,total:85,tier:'Tier 1',markets:['Match winner','Top scorer','Top wicket-taker','Player of Match','Method of dismissal','Series winner'],formats:['Match predictor','Tournament bracket','ICC WC 2026 bracket (Jun-Jul)'],legal:'FULLY LEGAL',priority:'LAUNCH WITH ICC WOMEN T20 WC – JUN 12'},
+  {rank:6,sport:'Chess (FIDE + Indian Events)',f1:16,f2:20,f3:24,f4:24,total:84,tier:'Tier 2',markets:['Game result (W/D/L)','Move count','Opening used (ECO code)','Result method','Tournament leaderboard'],formats:['Match result predictor','Opening predictor','World title tracker'],legal:'FULLY LEGAL (Pure skill – thinking sport)',priority:'Launch within 3 months'},
+  {rank:7,sport:'Badminton (BWF + Indian Events)',f1:17,f2:20,f3:22,f4:24,total:83,tier:'Tier 2',markets:['Match winner','Game scores','Duration (sets)','Shuttle error count','Smash count','Champion'],formats:['Match predictor','Tournament bracket','Golden Racket predictor'],legal:'FULLY LEGAL',priority:'Launch within 3 months'},
+  {rank:8,sport:'Formula 1',f1:14,f2:20,f3:22,f4:20,total:76,tier:'Tier 2',markets:['Race winner','Podium finish','Fastest lap','Safety car appearance','DNF prediction','Pole sitter','Sprint winner'],formats:['Race result predictor','Constructors champion','Sprint predictor'],legal:'FULLY LEGAL',priority:'Launch before Monaco GP – Jun 5'},
+  {rank:9,sport:'Tennis (Grand Slams)',f1:14,f2:22,f3:16,f4:22,total:74,tier:'Tier 2',markets:['Match winner','Set scores','Ace count','Double faults','Break points','Games total','Bracket prediction'],formats:['Grand Slam bracket','Match predictor','Golden Racket pick'],legal:'FULLY LEGAL',priority:'Launch before Wimbledon – Jun 29'},
+  {rank:10,sport:'Field Hockey (FIH + Asian Games)',f1:13,f2:18,f3:18,f4:24,total:73,tier:'Tier 2',markets:['Match winner','Top scorer','India medal','Tournament winner','Goalkeeper saves','Man of Match'],formats:['Tournament bracket','Match predictor','Asian Games tracker'],legal:'FULLY LEGAL',priority:'Launch within 4-6 months'},
+  {rank:11,sport:'Asian Games 2026 (Multi-Sport)',f1:20,f2:18,f3:10,f4:24,total:72,tier:'Tier 2',markets:['India total medals','India gold count','Event winners','India team results','Individual sport outcomes'],formats:['India medal tracker','Event predictor','Multi-sport fantasy'],legal:'FULLY LEGAL',priority:'Launch before Sep 19 – CRITICAL'},
+  {rank:12,sport:'Snooker / Billiards',f1:10,f2:18,f3:22,f4:22,total:72,tier:'Tier 2',markets:['Match winner','Frame score','Century breaks','Highest break','147 prediction','Tournament bracket'],formats:['Frame predictor','Tournament bracket'],legal:'FULLY LEGAL',priority:'Launch within 6 months'},
+  {rank:13,sport:'MotoGP',f1:12,f2:18,f3:20,f4:22,total:72,tier:'Tier 2',markets:['Race winner','Podium','Points leader post-race','Fastest lap','Crash prediction','Championship leader'],formats:['Race predictor','Championship tracker'],legal:'FULLY LEGAL',priority:'Launch within 3-6 months'},
+  {rank:14,sport:'Wrestling (UWW + Asian Games)',f1:14,f2:15,f3:18,f4:24,total:71,tier:'Tier 2',markets:['Match winner','Weight class gold','India medal prediction','Style of victory'],formats:['Event predictor','Medal tracker'],legal:'FULLY LEGAL',priority:'Launch within 4-6 months'},
+  {rank:15,sport:'Kho Kho (Ultimate KK League)',f1:8,f2:14,f3:18,f4:25,total:65,tier:'Tier 3',markets:['Match winner','Top scorer','Chaser of match','Defender of match','Chase completion rate'],formats:['Match predictor (unique India differentiation)'],legal:'FULLY LEGAL',priority:'Launch within 6 months'},
+  {rank:16,sport:'Basketball (NBA + India)',f1:10,f2:18,f3:20,f4:18,total:66,tier:'Tier 3',markets:['Game winner','Top scorer','Total points','Assists','MVP pick','Blowout prediction'],formats:['Game predictor','Season champion','MVP tracker'],legal:'FULLY LEGAL',priority:'Launch within 6 months'},
+  {rank:17,sport:'Table Tennis',f1:6,f2:14,f3:22,f4:24,total:66,tier:'Tier 3',markets:['Match winner','Game scores','Total rally count','Champion of tournament'],formats:['Match predictor','Asian Games TT predictor'],legal:'FULLY LEGAL',priority:'Launch within 6 months'},
+  {rank:18,sport:'Horse Racing',f1:8,f2:14,f3:20,f4:10,total:52,tier:'LEGAL CAUTION',markets:['⚠️ LEGAL RISK – Race winner historically tied to betting in India'],formats:['ALL MONETARY FORMATS BANNED under 2025 Act'],legal:'⚠️ HIGH LEGAL RISK – explicit specialist legal advice required before any inclusion',priority:'DO NOT LAUNCH without specialist gaming lawyer opinion'},
+];
+
+const indiaTop50 = [
+  {rank:1,sport:'Cricket (All Formats)',cat:'Team/Bat-Ball',audience:612,pct:90.3,tv:'Very High (8-12 TVR)',channels:'JioHotstar, Star Sports 1/2/3',viability:'Tier 1 PRIORITY',stars:'Virat Kohli, Rohit Sharma, Jasprit Bumrah'},
+  {rank:2,sport:'Football (Soccer)',cat:'Team',audience:305,pct:45.0,tv:'High (2-4 TVR)',channels:'Sony Sports, JioHotstar, Sports18',viability:'Tier 1 PRIORITY',stars:'ISL growing; FIFA WC 2026 peak moment'},
+  {rank:3,sport:'Kabaddi',cat:'Team/Contact',audience:208,pct:30.7,tv:'High (3-5 TVR)',channels:'Star Sports, DD Sports',viability:'Tier 1 PRIORITY',stars:'Pardeep Narwal, Pawan Sehrawat'},
+  {rank:4,sport:'Wrestling',cat:'Combat',audience:163,pct:24.0,tv:'Moderate (1-3 TVR)',channels:'DD Sports, Doordarshan',viability:'Tier 2 PRIORITY',stars:'Bajrang Punia, Vinesh Phogat, Deepak Punia'},
+  {rank:5,sport:'Field Hockey',cat:'Team',audience:154,pct:22.7,tv:'Moderate (1-2 TVR)',channels:'Star Sports, DD Sports',viability:'Tier 2 PRIORITY',stars:'Harmanpreet Singh, PR Sreejesh'},
+  {rank:6,sport:'Badminton',cat:'Racket',audience:145,pct:21.4,tv:'High during events (2-4 TVR)',channels:'Star Sports, JioHotstar',viability:'Tier 2 PRIORITY',stars:'PV Sindhu (2x Olympic), Lakshya Sen, HS Prannoy'},
+  {rank:7,sport:'Tennis',cat:'Racket',audience:95,pct:14.0,tv:'Moderate (1-2 TVR)',channels:'Sony Sports, Star Sports',viability:'Tier 2 PRIORITY',stars:'Sania Mirza retired; Sumit Nagal, Rohan Bopanna'},
+  {rank:8,sport:'Esports / Gaming',cat:'Digital',audience:85,pct:12.5,tv:'High on digital (streaming)',channels:'YouTube, Twitch, JioHotstar, Loco',viability:'Tier 1 PRIORITY',stars:'India gaming community; S8ul, GodL esports orgs'},
+  {rank:9,sport:'Chess',cat:'Mind Sport',audience:55,pct:8.1,tv:'Moderate (digital dominant)',channels:'YouTube, Chess24, ChessBase India',viability:'Tier 2 PRIORITY',stars:'D Gukesh (World Champ 2024), R Pragg, Arjun Erigaisi'},
+  {rank:10,sport:'Formula 1',cat:'Motorsport',audience:65,pct:9.6,tv:'Moderate (JioHotstar streaming)',channels:'JioHotstar, Star Sports',viability:'Tier 2 PRIORITY',stars:'No India driver; interest via team drama'},
+  {rank:11,sport:'Snooker / Billiards',cat:'Cue Sports',audience:22,pct:3.2,tv:'Moderate (0.5-1 TVR)',channels:'Eurosport India',viability:'Tier 3 Viable',stars:'Pankaj Advani – 26x World Champion'},
+  {rank:12,sport:'Carrom',cat:'Board Game',audience:50,pct:7.4,tv:'Low (no live broadcast)',channels:'No national TV',viability:'Tier 3 Viable',stars:'Maria Irudayam, R Vinitha – world champions'},
+  {rank:13,sport:'Athletics (Track & Field)',cat:'Athletics',audience:25,pct:3.7,tv:'Moderate during Olympics/CWG',channels:'DD Sports, Star Sports',viability:'Tier 2 PRIORITY',stars:'Neeraj Chopra (Olympic Gold), Hima Das'},
+  {rank:14,sport:'MotoGP',cat:'Motorsport',audience:30,pct:4.4,tv:'Moderate',channels:'Sony Sports, Eurosport India',viability:'Tier 3 Viable',stars:'India GP held; growing 30% YoY'},
+  {rank:15,sport:'Shooting',cat:'Precision Sport',audience:18,pct:2.7,tv:'Low',channels:'DD Sports',viability:'Tier 3 Viable',stars:'Manu Bhaker (2 Olympic medals), Sift Kaur Samra'},
+  {rank:16,sport:'Boxing',cat:'Combat',audience:20,pct:2.9,tv:'Low-Moderate',channels:'Sony Sports, Eurosport India',viability:'Tier 3 Viable',stars:'Nikhat Zareen, Lovlina Borgohain, Nishant Dev'},
+  {rank:17,sport:'Archery',cat:'Precision Sport',audience:20,pct:2.9,tv:'Low',channels:'DD Sports',viability:'Tier 3 Viable',stars:'Deepika Kumari, Atanu Das'},
+  {rank:18,sport:'Volleyball',cat:'Team',audience:35,pct:5.2,tv:'Low',channels:'DD Sports',viability:'Tier 3 Viable',stars:'National team; coastal India stronghold'},
+  {rank:19,sport:'Table Tennis',cat:'Racket',audience:30,pct:4.4,tv:'Low',channels:'DD Sports, JioHotstar (ITTF)',viability:'Tier 3 Viable',stars:'Achanta Sharath Kamal – 6x Olympian'},
+  {rank:20,sport:'Weightlifting',cat:'Athletics',audience:12,pct:1.8,tv:'Low',channels:'DD Sports',viability:'Tier 3 Viable',stars:'Mirabai Chanu – Olympic silver, world record'},
+  {rank:21,sport:'Squash',cat:'Racket',audience:10,pct:1.5,tv:'Low',channels:'Eurosport India',viability:'Tier 3 Viable',stars:'Saurav Ghosal – first Indian PSA top 10'},
+  {rank:22,sport:'Swimming',cat:'Aquatics',audience:15,pct:2.2,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Sajan Prakash – first Olympic A standard qualifier'},
+  {rank:23,sport:'Gymnastics',cat:'Gymnastics',audience:8,pct:1.2,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Dipa Karmakar – Rio 2016 vault finalist'},
+  {rank:24,sport:'Kho Kho',cat:'Team',audience:20,pct:2.9,tv:'Low-Moderate (UKK)',channels:'Star Sports (UKK)',viability:'Tier 3 Viable',stars:'Ultimate Kho Kho League (2022); growing rapidly'},
+  {rank:25,sport:'Cricket (Women)',cat:'Team/Bat-Ball',audience:85,pct:12.5,tv:'High during events',channels:'JioHotstar, Star Sports',viability:'Tier 2 PRIORITY',stars:'Smriti Mandhana, Deepti Sharma, Richa Ghosh'},
+  {rank:26,sport:'Kabaddi (International)',cat:'Team/Contact',audience:80,pct:11.8,tv:'High during events',channels:'Star Sports, DD Sports',viability:'Tier 2 PRIORITY',stars:'India dominates Asian Games & World Cup kabaddi'},
+  {rank:27,sport:'Basketball',cat:'Team',audience:45,pct:6.6,tv:'Low',channels:'JioHotstar (NBA)',viability:'Tier 3 Viable',stars:'Satnam Singh Bhamara; NBA India Games attract attention'},
+  {rank:28,sport:'Golf',cat:'Golf',audience:18,pct:2.7,tv:'Low-Moderate (HNI)',channels:'Star Sports, Sony Sports',viability:'Tier 3 Viable',stars:'Arjun Atwal, Anirban Lahiri – international circuit'},
+  {rank:29,sport:'Mallakhamb',cat:'Traditional',audience:8,pct:1.2,tv:'Very Low (regional)',channels:'DD Sports (state level)',viability:'Low Priority',stars:'UNESCO Intangible Heritage; Maharashtra traditional'},
+  {rank:30,sport:'Wushu / Martial Arts',cat:'Martial Arts',audience:8,pct:1.2,tv:'Very Low',channels:'DD Sports (occasional)',viability:'Low Priority',stars:'India medals at Asian Games Wushu'},
+  {rank:31,sport:'Cycling',cat:'Cycling',audience:5,pct:0.7,tv:'Very Low',channels:'Eurosport India',viability:'Low Priority',stars:'Ronaldo Singh – international road racer'},
+  {rank:32,sport:'Rowing',cat:'Aquatics',audience:3,pct:0.4,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Arjun Lal Jat – Olympic finals qualifier'},
+  {rank:33,sport:'Taekwondo',cat:'Martial Arts',audience:12,pct:1.8,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Deepak (Olympic QF 2021)'},
+  {rank:34,sport:'Judo',cat:'Martial Arts',audience:8,pct:1.2,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Linthoi Chanambam – World Junior Champ 2022'},
+  {rank:35,sport:'Horse Racing',cat:'Equestrian',audience:20,pct:2.9,tv:'Low',channels:'Limited cable',viability:'⚠️ LEGAL CAUTION',stars:'Legal issue: consult specialist lawyer before prediction inclusion'},
+  {rank:36,sport:'Polo',cat:'Equestrian',audience:5,pct:0.7,tv:'Very Low',channels:'None nationally',viability:'Low Priority',stars:'Indian Army teams; Presidents Cup'},
+  {rank:37,sport:'Diving',cat:'Aquatics',audience:5,pct:0.7,tv:'Very Low',channels:'DD Sports (rare)',viability:'Low Priority',stars:'Very niche in India'},
+  {rank:38,sport:'Kayaking / Canoeing',cat:'Aquatics',audience:2,pct:0.3,tv:'Very Low',channels:'DD Sports (rare)',viability:'Low Priority',stars:'Adventure sports community only'},
+  {rank:39,sport:'Shooting (Trap/Skeet)',cat:'Precision',audience:5,pct:0.7,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Growing post-Paris 2024'},
+  {rank:40,sport:'Beach Volleyball',cat:'Team',audience:8,pct:1.2,tv:'Very Low',channels:'DD Sports (limited)',viability:'Low Priority',stars:'Goa, Mumbai coastal interest'},
+  {rank:41,sport:'Sepak Takraw',cat:'Team',audience:4,pct:0.6,tv:'Very Low',channels:'DD Sports (very rare)',viability:'Low Priority',stars:'Kerala, Northeast India play it'},
+  {rank:42,sport:'Triathlon',cat:'Multi-Sport',audience:2,pct:0.3,tv:'Very Low',channels:'Limited',viability:'Low Priority',stars:'Ultra athlete community only'},
+  {rank:43,sport:'Gymnastics (Men Artistic)',cat:'Gymnastics',audience:3,pct:0.4,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Limited national following'},
+  {rank:44,sport:'Kabaddi (Beach)',cat:'Contact',audience:5,pct:0.7,tv:'Very Low',channels:'DD Sports (occasional)',viability:'Low Priority',stars:'Less popular than indoor version'},
+  {rank:45,sport:'Rock Climbing',cat:'Extreme Sport',audience:4,pct:0.6,tv:'Very Low',channels:'YouTube',viability:'Low Priority',stars:'Growing adventure sport; no organized viewership'},
+  {rank:46,sport:'Futsal',cat:'Team',audience:5,pct:0.7,tv:'Very Low',channels:'Limited',viability:'Low Priority',stars:'Football federation interest but no broadcast'},
+  {rank:47,sport:'Table Tennis (Para)',cat:'Para Sport',audience:3,pct:0.4,tv:'Very Low',channels:'DD Sports',viability:'Low Priority',stars:'Growing awareness post Paris 2024'},
+  {rank:48,sport:'Bowling (10-Pin)',cat:'Precision',audience:8,pct:1.2,tv:'Very Low',channels:'Limited',viability:'Low Priority',stars:'Metro recreational; no organized viewership'},
+  {rank:49,sport:'Cricket (Blind)',cat:'Para Cricket',audience:8,pct:1.2,tv:'Very Low',channels:'DD Sports (occasional)',viability:'Low Priority',stars:'India wins World Cup; growing awareness'},
+  {rank:50,sport:'Ultimate Frisbee',cat:'Team',audience:3,pct:0.4,tv:'Very Low',channels:'YouTube (limited)',viability:'Low Priority',stars:'WFDF World Championships; niche urban interest'},
+];
+
+const legalData = [
+  {section:'LEGISLATION', rows:[
+    {lbl:'Act Name',val:'Promotion and Regulation of Online Gaming Act, 2025'},
+    {lbl:'Royal Assent',val:'August 22, 2025'},
+    {lbl:'Came Into Force',val:'May 1, 2026'},
+    {lbl:'Administered By',val:'Ministry of Electronics & Information Technology (MeitY), Government of India'},
+  ]},
+  {section:'WHAT IS BANNED', rows:[
+    {lbl:'Banned Activity',val:'All online games involving real-money prizes — regardless of whether based on skill OR chance'},
+    {lbl:'Banned Platforms (Examples)',val:'Dream11 real-money; My11Circle real-money; MPL real-money; Probo; TradeX; MarketWolf; GyanApp prediction markets'},
+    {lbl:'What Exactly Is Banned',val:'Any game where users pay entry fee to win cash, gift cards, or any monetizable prize'},
+    {lbl:'Platform Impact',val:'Dream11, MPL, My11Circle have paused real-money operations and shifted to free-to-play as of May 2026'},
+  ]},
+  {section:'WHAT IS PERMITTED (FREE-TO-PLAY)', rows:[
+    {lbl:'Permitted — Safe',val:'Free-to-play prediction games with NO monetary prizes of any kind'},
+    {lbl:'Permitted — Safe',val:'Skill-based games with non-cash rewards (badges, trophies, leaderboard rankings, virtual points)'},
+    {lbl:'Permitted — Safe',val:'E-sports tournaments (skill-based competitive gaming)'},
+    {lbl:'Permitted — Safe',val:'Fantasy sports in free-to-play format (draft, predict, compete for non-cash recognition)'},
+    {lbl:'Under SC Review',val:'Skill games MAY be partially exempt — Supreme Court hinted Nov 2025; final ruling expected 2026'},
+  ]},
+  {section:'RECOMMENDED COMPLIANCE STEPS', rows:[
+    {lbl:'Step 1',val:'Register with MeitY as Online Gaming Intermediary under IT (Intermediary Guidelines) Rules'},
+    {lbl:'Step 2',val:'Ensure ZERO monetary consideration for participation — no entry fees, no cash prizes'},
+    {lbl:'Step 3',val:'Formally classify as skill-based free-to-play prediction game'},
+    {lbl:'Step 4',val:'Implement responsible gaming: session limits, user consent flows, age verification (18+), DPDP Act 2023 compliance'},
+    {lbl:'Step 5',val:'Engage qualified gaming law specialist BEFORE launch (recommended: AZB & Partners, Cyril Amarchand Mangaldas)'},
+    {lbl:'Step 6',val:'Monitor Supreme Court ruling on skill game exemption expected 2026; adapt model accordingly'},
+    {lbl:'Step 7',val:'State-level clearances if needed: Karnataka, Tamil Nadu, Kerala, Andhra Pradesh, Telangana have additional gaming rules'},
+  ]},
+  {section:'HIGH-RISK SPORTS — DO NOT INCLUDE WITHOUT LEGAL REVIEW', rows:[
+    {lbl:'Horse Racing',val:'Traditional turf prediction historically tied to betting in India; specialist legal review REQUIRED'},
+    {lbl:'Fantasy with Cash Prizes',val:'Old Dream11-style real-money fantasy — BANNED as of May 1, 2026'},
+    {lbl:'Prediction Markets (Money)',val:'Probo-style event markets with monetary reward — BANNED under 2025 Act'},
+  ]},
+  {section:'DISCLAIMER', rows:[
+    {lbl:'Important',val:'This is INFORMATIONAL ONLY and does not constitute legal advice. Engage qualified Indian gaming law counsel before any platform launch or operation.'},
+  ]},
+];
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════
+
+function getCatClass(cat) {
+  const m = {cricket:'cricket',football:'football',tennis:'tennis',motorsport:'motorsport',
+    multisport:'multisport',kabaddi:'kabaddi',chess:'chess',esports:'esports',badminton:'badminton'};
+  return m[cat] || 'other';
+}
+
+function getIndiaBadge(score) {
+  if(score >= 9) return `<span class="india-score high">🇮🇳 ${score}/10</span>`;
+  if(score >= 6) return `<span class="india-score medium">🇮🇳 ${score}/10</span>`;
+  if(score === 'LEGAL CAUTION') return `<span class="india-score caution">⚠️ Legal</span>`;
+  return `<span class="india-score low">🇮🇳 ${score}/10</span>`;
+}
+
+function renderCalendar(filterMon='all', filterCat='', filterInd='') {
+  const grid = document.getElementById('calGrid');
+  const grouped = {};
+  calendarEvents.forEach(ev => {
+    if(filterMon !== 'all' && ev.month !== filterMon) return;
+    if(filterCat && ev.category !== filterCat) return;
+    if(filterInd) {
+      if(filterInd==='high' && ev.india<8) return;
+      if(filterInd==='medium' && (ev.india<5||ev.india>7)) return;
+      if(filterInd==='low' && ev.india>4) return;
+    }
+    if(!grouped[ev.month]) grouped[ev.month] = [];
+    grouped[ev.month].push(ev);
+  });
+  const months = ['June','July','August','September','October','November','December'];
+  let html = '';
+  months.forEach(m => {
+    if(!grouped[m]) return;
+    html += `<div class="day-group">
+      <div class="day-header"><span>📅 ${m} 2026</span><span>${grouped[m].length} events</span></div>
+      <div class="day-events">`;
+    grouped[m].forEach((ev,i) => {
+      const catClass = getCatClass(ev.category);
+      const badge = getIndiaBadge(ev.india);
+      html += `<div class="event-card ${catClass}" onclick='openEventModal(${calendarEvents.indexOf(ev)})'>
+        <div class="event-sport-tag">${ev.sport}</div>
+        <div class="event-name">${ev.name}</div>
+        <div class="event-meta">📅 ${ev.start}${ev.end !== ev.start ? ' – ' + ev.end : ''} &nbsp;|&nbsp; 📍 ${ev.host.split(',')[0]}</div>
+        <div class="event-meta">📺 ${ev.broadcast.split(',')[0]}</div>
+        <div class="event-india-badge">${badge}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  grid.innerHTML = html || '<p style="color:var(--muted);padding:20px">No events match current filters.</p>';
+}
+
+function openEventModal(idx) {
+  const ev = calendarEvents[idx];
+  const tierClass = ev.tier?.includes('Tier 1') ? 'tier1' : ev.tier?.includes('Tier 2') ? 'tier2' : ev.tier?.includes('Tier 3') ? 'tier3' : 'tier-caution';
+  const legalClass = ev.legal?.includes('LEGAL RISK') || ev.legal?.includes('CAUTION') ? 'caution' : 'safe';
+  const marketsHtml = (ev.prediction_markets || '').split(',').map(m => `<span class="market-tag">${m.trim()}</span>`).join('');
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div class="sport-label">${ev.sport} &nbsp;·&nbsp; ${ev.month} 2026</div>
+      <h2>${ev.name}</h2>
+    </div>
+    <div class="modal-body">
+      <div class="stats-grid">
+        <div class="stat-box"><label>📅 Dates</label><value>${ev.start}${ev.end !== ev.start ? ' – ' + ev.end : ''}</value></div>
+        <div class="stat-box"><label>📍 Location</label><value style="font-size:0.85rem">${ev.host}</value></div>
+        <div class="stat-box"><label>🇮🇳 India Interest</label><value class="${ev.india>=8?'green':ev.india>=5?'accent':''}">${ev.india}/10</value></div>
+        <div class="stat-box"><label>👥 Est. India Viewers</label><value class="accent">${ev.viewers} Mn</value></div>
+      </div>
+      <div class="info-section">
+        <h3>📋 Event Overview</h3>
+        <div class="info-row"><span class="lbl">Sport Category</span><span class="val">${ev.sport}</span></div>
+        <div class="info-row"><span class="lbl">Host Region</span><span class="val">${ev.host}</span></div>
+        <div class="info-row"><span class="lbl">Notes</span><span class="val">${ev.notes}</span></div>
+      </div>
+      <div class="info-section">
+        <h3>📺 India Broadcasting</h3>
+        <div class="info-row"><span class="lbl">India Channels</span><span class="val">${ev.channels || ev.broadcast}</span></div>
+        <div class="info-row"><span class="lbl">India Audience</span><span class="val">${ev.audience || ev.viewers + ' Mn'}</span></div>
+        <div class="info-row"><span class="lbl">India Interest Score</span><span class="val">${ev.india}/10</span></div>
+      </div>
+      <div class="info-section">
+        <h3>🎯 Prediction Platform Suitability</h3>
+        <div class="info-row"><span class="lbl">Platform Tier</span><span class="val"><span class="tier-badge ${tierClass}">${ev.tier || 'N/A'}</span></span></div>
+        <div class="info-row"><span class="lbl">Prediction Potential</span><span class="val">${ev.pred}</span></div>
+        <div class="info-row"><span class="lbl">Launch Priority</span><span class="val">${ev.priority || 'TBD'}</span></div>
+        <div class="info-row"><span class="lbl">Prediction Markets</span><span class="val"></span></div>
+        <div class="market-tags">${marketsHtml}</div>
+      </div>
+      <div class="legal-box ${legalClass}">
+        <h4>⚖️ Legal Status (India 2026)</h4>
+        <p style="font-size:0.82rem;margin-top:4px">${ev.legal || 'FULLY LEGAL for free-to-play predictions'}</p>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalOnBg(e) { if(e.target === document.getElementById('modalOverlay')) closeModal(); }
+function filterMonth(m, btn) {
+  document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCalendar(m, document.querySelector('.filter-select').value,
+    document.querySelectorAll('.filter-select')[1].value);
+}
+function filterCategory(v) {
+  const m = document.querySelector('.month-btn.active')?.textContent;
+  const months = {All:'all',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+  renderCalendar(months[m]||'all', v, document.querySelectorAll('.filter-select')[1].value);
+}
+function filterIndia(v) {
+  const m = document.querySelector('.month-btn.active')?.textContent;
+  const months = {All:'all',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
+  renderCalendar(months[m]||'all', document.querySelector('.filter-select').value, v);
+}
+
+function renderPredictions() {
+  const grid = document.getElementById('predGrid');
+  grid.innerHTML = predData.map(p => {
+    const sc = p.total;
+    const sClass = sc>=85?'excellent':sc>=70?'good':sc>=50?'fair':'caution';
+    const tierBadge = p.tier.includes('Tier 1')?'tier1':p.tier.includes('Tier 2')?'tier2':p.tier.includes('Tier 3')?'tier3':'tier-caution';
+    const marketsHtml = p.markets.map(m=>`<span class="market-tag">${m}</span>`).join('');
+    const f1w = (p.f1/25*100).toFixed(0), f2w = (p.f2/25*100).toFixed(0);
+    const f3w = (p.f3/25*100).toFixed(0), f4w = (p.f4/25*100).toFixed(0);
+    return `<div class="pred-card">
+      <div class="pred-card-header">
+        <div>
+          <div style="font-size:0.7rem;color:var(--muted);font-weight:600;text-transform:uppercase">Rank #${p.rank}</div>
+          <div class="pred-sport-name">${p.sport}</div>
+          <span class="tier-badge ${tierBadge}" style="margin-top:4px;display:inline-block">${p.tier}</span>
+        </div>
+        <div class="pred-score-circle ${sClass}">${p.total}</div>
+      </div>
+      <div class="factor-bars">
+        <div class="factor-bar-item"><div class="f-label">India Viewership (${p.f1}/25)</div><div class="f-bar"><div class="f-fill v1" style="width:${f1w}%"></div></div></div>
+        <div class="factor-bar-item"><div class="f-label">Prediction Complexity (${p.f2}/25)</div><div class="f-bar"><div class="f-fill v2" style="width:${f2w}%"></div></div></div>
+        <div class="factor-bar-item"><div class="f-label">Frequency & Regularity (${p.f3}/25)</div><div class="f-bar"><div class="f-fill v3" style="width:${f3w}%"></div></div></div>
+        <div class="factor-bar-item"><div class="f-label">Market Competition (${p.f4}/25)</div><div class="f-bar"><div class="f-fill v4" style="width:${f4w}%"></div></div></div>
+      </div>
+      <div class="info-row" style="font-size:0.78rem;padding:4px 0"><span class="lbl">Launch Priority:</span><span class="val" style="font-weight:600;color:var(--primary)">${p.priority}</span></div>
+      <div style="margin-top:6px"><div style="font-size:0.73rem;font-weight:600;color:var(--muted);margin-bottom:4px">KEY PREDICTION MARKETS</div><div class="market-tags">${marketsHtml}</div></div>
+      <div style="margin-top:8px;font-size:0.74rem;padding:6px 10px;border-radius:6px;background:${p.legal.includes('RISK')?'#FEE2E2':'#F0FDF4'};color:${p.legal.includes('RISK')?'#991B1B':'#166534'}">⚖️ ${p.legal}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderRankings(filter='') {
+  const body = document.getElementById('rankBody');
+  const data = filter ? indiaTop50.filter(r => r.sport.toLowerCase().includes(filter.toLowerCase()) || r.cat.toLowerCase().includes(filter.toLowerCase())) : indiaTop50;
+  const maxAud = 612;
+  body.innerHTML = data.map(r => {
+    const pct = Math.round(r.audience/maxAud*100);
+    const vClass = r.viability.includes('Tier 1') ? 'color:#166534;font-weight:700' : r.viability.includes('Tier 2') ? 'color:#92400E;font-weight:700' : r.viability.includes('CAUTION') ? 'color:#991B1B;font-weight:700' : 'color:var(--muted)';
+    const rankStyle = r.rank<=3 ? 'font-weight:800;color:#D97706' : r.rank<=10 ? 'font-weight:700;color:var(--primary)' : '';
+    return `<tr>
+      <td style="${rankStyle}">${r.rank}</td>
+      <td><strong>${r.sport}</strong></td>
+      <td style="color:var(--muted)">${r.cat}</td>
+      <td><strong>${r.audience}</strong><div class="audience-bar"><div class="audience-bar-fill" style="width:${pct}%"></div></div></td>
+      <td>${r.pct}%</td>
+      <td style="font-size:0.75rem">${r.tv}</td>
+      <td style="font-size:0.75rem">${r.channels}</td>
+      <td style="${vClass};font-size:0.75rem">${r.viability}</td>
+      <td style="font-size:0.75rem;color:var(--muted)">${r.stars}</td>
+    </tr>`;
+  }).join('');
+}
+
+function searchRankings(v) { renderRankings(v); }
+function searchSports(v) { renderSportsDb(v); }
+
+function renderSportsDb(filter='') {
+  const db = document.getElementById('sportsDb');
+  const sports = [
+    {rank:1,name:'Cricket',cat:'Team/Bat-Ball',fans:2.5,india:612,score:96},{rank:2,name:'Football (Soccer)',cat:'Team',fans:3.5,india:305,score:92},
+    {rank:3,name:'Kabaddi',cat:'Team/Contact',fans:0.3,india:208,score:88},{rank:4,name:'Wrestling',cat:'Combat',fans:0.3,india:163,score:72},
+    {rank:5,name:'Field Hockey',cat:'Team',fans:2.0,india:154,score:75},{rank:6,name:'Badminton',cat:'Racket',fans:0.22,india:145,score:80},
+    {rank:7,name:'Tennis',cat:'Racket',fans:1.0,india:95,score:78},{rank:8,name:'Formula 1',cat:'Motorsport',fans:0.5,india:65,score:74},
+    {rank:9,name:'Chess',cat:'Mind Sport',fans:0.6,india:55,score:82},{rank:10,name:'Basketball',cat:'Team',fans:2.2,india:45,score:70},
+    {rank:11,name:'Volleyball',cat:'Team',fans:0.9,india:35,score:62},{rank:12,name:'Table Tennis',cat:'Racket',fans:0.85,india:30,score:65},
+    {rank:13,name:'Athletics',cat:'Athletics',fans:0.57,india:25,score:60},{rank:14,name:'Golf',cat:'Golf',fans:0.45,india:18,score:65},
+    {rank:15,name:'Swimming',cat:'Aquatics',fans:0.22,india:15,score:45},{rank:16,name:'MMA / UFC',cat:'Combat',fans:0.55,india:12,score:68},
+    {rank:17,name:'Boxing',cat:'Combat',fans:0.45,india:20,score:65},{rank:18,name:'Rugby League',cat:'Team',fans:0.4,india:3,score:30},
+    {rank:19,name:'Cycling (Road)',cat:'Cycling',fans:0.3,india:5,score:32},{rank:20,name:'Baseball',cat:'Team',fans:0.5,india:2,score:25},
+    {rank:21,name:'American Football (NFL)',cat:'Team',fans:0.4,india:4,score:30},{rank:22,name:'Snooker / Billiards',cat:'Cue Sports',fans:0.15,india:22,score:70},
+    {rank:23,name:'Ice Hockey',cat:'Team',fans:0.4,india:1,score:18},{rank:24,name:'Archery',cat:'Athletics',fans:0.06,india:20,score:55},
+    {rank:25,name:'Shooting',cat:'Precision Sport',fans:0.08,india:18,score:55},{rank:26,name:'Weightlifting',cat:'Athletics',fans:0.1,india:12,score:42},
+    {rank:27,name:'Gymnastics',cat:'Gymnastics',fans:0.15,india:8,score:38},{rank:28,name:'Squash',cat:'Racket',fans:0.2,india:10,score:52},
+    {rank:29,name:'Rowing',cat:'Aquatics',fans:0.12,india:3,score:22},{rank:30,name:'Handball',cat:'Team',fans:0.19,india:2,score:15},
+    {rank:31,name:'Esports',cat:'Digital',fans:0.54,india:85,score:85},{rank:32,name:'MotoGP',cat:'Motorsport',fans:0.35,india:30,score:72},
+    {rank:33,name:'Rugby Union',cat:'Team',fans:0.45,india:2,score:20},{rank:34,name:'Horse Racing',cat:'Equestrian',fans:0.5,india:20,score:55},
+    {rank:35,name:'Kho Kho',cat:'Team',fans:0.03,india:20,score:62},{rank:36,name:'Cricket (Women)',cat:'Team/Bat-Ball',fans:1.2,india:85,score:82},
+    {rank:37,name:'Kabaddi (International)',cat:'Team/Contact',fans:0.2,india:80,score:75},{rank:38,name:'Beach Volleyball',cat:'Team',fans:0.15,india:8,score:35},
+    {rank:39,name:'Taekwondo',cat:'Martial Arts',fans:0.15,india:12,score:38},{rank:40,name:'Judo',cat:'Martial Arts',fans:0.12,india:8,score:35},
+    {rank:41,name:'Carrom',cat:'Board Game',fans:0.05,india:50,score:50},{rank:42,name:'Wushu',cat:'Martial Arts',fans:0.12,india:8,score:28},
+    {rank:43,name:'Shooting (Trap/Skeet)',cat:'Precision',fans:0.05,india:5,score:40},{rank:44,name:'Sepak Takraw',cat:'Team',fans:0.05,india:4,score:15},
+    {rank:45,name:'Karate',cat:'Martial Arts',fans:0.1,india:10,score:32},{rank:46,name:'Pickleball',cat:'Racket',fans:0.1,india:5,score:30},
+    {rank:47,name:'Padel Tennis',cat:'Racket',fans:0.25,india:3,score:32},{rank:48,name:'Diving',cat:'Aquatics',fans:0.08,india:5,score:20},
+    {rank:49,name:'Triathlon',cat:'Multi-Sport',fans:0.08,india:2,score:18},{rank:50,name:'Modern Pentathlon',cat:'Multi-Sport',fans:0.03,india:1,score:12},
+  ];
+  const filtered = filter ? sports.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()) || s.cat.toLowerCase().includes(filter.toLowerCase())) : sports;
+  // Store filtered list globally so onclick index always resolves correctly
+  window._currentSportsList = filtered;
+  db.innerHTML = filtered.map((s,i) => {
+    const rankClass = s.rank<=3?'gold':s.rank<=10?'silver':s.rank<=25?'bronze':'';
+    const scoreColor = s.score>=85?'green':s.score>=70?'orange':'red';
+    return `<div class="sport-row" onclick='openSportModal(${i})'>
+      <div class="sport-rank ${rankClass}">${s.rank}</div>
+      <div class="sport-info">
+        <h3>${s.name}</h3>
+        <p>${s.cat} &nbsp;·&nbsp; ${s.fans}Bn global fans</p>
+      </div>
+      <div class="sport-scores">
+        <div class="score-item"><div class="val">${s.india}M</div><div class="lbl">India Audience</div></div>
+        <div class="score-item"><div class="val ${scoreColor}">${s.score}</div><div class="lbl">Pred Score</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderLegal() {
+  const el = document.getElementById('legalContent');
+  el.innerHTML = legalData.map(sec => `
+    <div class="legal-section">
+      <div class="legal-section-header">${sec.section}</div>
+      <div class="legal-section-body">
+        ${sec.rows.map(r => `<div class="legal-row"><span class="lbl">${r.lbl}</span><span>${r.val}</span></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// Sports DB data stored for modal access
+let _sportsDbData = [];
+
+function openSportModal(filteredIdx) {
+  const s = (window._currentSportsList || [])[filteredIdx];
+  if(!s) return;
+  // Cross-reference prediction data
+  const pd = predData.find(p => p.sport.toLowerCase().includes(s.name.toLowerCase().split(' ')[0]));
+  // Cross-reference India rankings
+  const ir = indiaTop50.find(r => r.sport.toLowerCase().includes(s.name.toLowerCase().split(' ')[0]));
+  const isHorseRacing = s.name.toLowerCase().includes('horse');
+  const legalText = isHorseRacing ? '⚠️ HIGH LEGAL RISK – consult specialist gaming lawyer before any inclusion on prediction platform' : 'FULLY LEGAL for free-to-play predictions under Online Gaming Act 2025';
+  const legalClass = isHorseRacing ? 'caution' : 'safe';
+  const scoreColor = s.score>=85?'#22C55E':s.score>=70?'#F59E0B':'#EF4444';
+  const marketsHtml = pd ? pd.markets.map(m=>`<span class="market-tag">${m}</span>`).join('') : '<span class="market-tag">No prediction data available</span>';
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-header">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div class="sport-label">SPORTS DATABASE · RANK #${s.rank}</div>
+      <h2>${s.name}</h2>
+    </div>
+    <div class="modal-body">
+      <div class="stats-grid">
+        <div class="stat-box"><label>🌍 Category</label><value style="font-size:0.9rem">${s.cat}</value></div>
+        <div class="stat-box"><label>🌐 Global Fans</label><value>${s.fans}Bn</value></div>
+        <div class="stat-box"><label>🇮🇳 India Audience</label><value class="green">${s.india}M</value></div>
+        <div class="stat-box"><label>🎯 Pred Score</label><value style="color:${scoreColor}">${s.score}/100</value></div>
+      </div>
+      ${ir ? `<div class="info-section">
+        <h3>🇮🇳 India Viewership Profile</h3>
+        <div class="info-row"><span class="lbl">India Rank</span><span class="val">#${ir.rank} of 50</span></div>
+        <div class="info-row"><span class="lbl">India Audience</span><span class="val"><strong>${ir.audience} Million</strong> (${ir.pct}% of 678M India sports audience)</span></div>
+        <div class="info-row"><span class="lbl">TV Viewership</span><span class="val">${ir.tv}</span></div>
+        <div class="info-row"><span class="lbl">Key India Channels</span><span class="val">${ir.channels}</span></div>
+        <div class="info-row"><span class="lbl">Prediction Viability</span><span class="val">${ir.viability}</span></div>
+        <div class="info-row"><span class="lbl">India Stars</span><span class="val">${ir.stars}</span></div>
+      </div>` : ''}
+      ${pd ? `<div class="info-section">
+        <h3>🎯 Prediction Platform Analysis</h3>
+        <div class="info-row"><span class="lbl">Platform Tier</span><span class="val"><span class="tier-badge ${pd.tier.includes('Tier 1')?'tier1':pd.tier.includes('Tier 2')?'tier2':'tier3'}">${pd.tier}</span></span></div>
+        <div class="info-row"><span class="lbl">Overall Score</span><span class="val"><strong>${pd.total}/100</strong> &nbsp;(F1:${pd.f1} + F2:${pd.f2} + F3:${pd.f3} + F4:${pd.f4})</span></div>
+        <div class="info-row"><span class="lbl">Launch Priority</span><span class="val"><strong>${pd.priority}</strong></span></div>
+        <div class="info-row"><span class="lbl">Prediction Markets</span><span class="val"></span></div>
+        <div class="market-tags">${marketsHtml}</div>
+      </div>` : ''}
+      <div class="legal-box ${legalClass}">
+        <h4>⚖️ Legal Status (India 2026)</h4>
+        <p style="font-size:0.82rem;margin-top:4px">${legalText}</p>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if(t.textContent.toLowerCase().includes(name.slice(0,4))) t.classList.add('active');
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════
+renderCalendar();
+renderPredictions();
+renderRankings();
+renderSportsDb();
+renderLegal();
+</script>
+</body>
+</html>
