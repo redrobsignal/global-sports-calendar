@@ -689,6 +689,31 @@ function renderSportsDb(filter='') {
     {rank:45,name:'Karate',cat:'Martial Arts',fans:0.1,india:10,score:32},{rank:46,name:'Pickleball',cat:'Racket',fans:0.1,india:5,score:30},
     {rank:47,name:'Padel Tennis',cat:'Racket',fans:0.25,india:3,score:32},{rank:48,name:'Diving',cat:'Aquatics',fans:0.08,india:5,score:20},
     {rank:49,name:'Triathlon',cat:'Multi-Sport',fans:0.08,india:2,score:18},{rank:50,name:'Modern Pentathlon',cat:'Multi-Sport',fans:0.03,india:1,score:12},
+    {rank:51,name:'Surfing',cat:'Water Sport',fans:0.35,india:3,score:28},{rank:52,name:'Skateboarding',cat:'Extreme Sport',fans:0.3,india:5,score:30},
+    {rank:53,name:'Sport Climbing',cat:'Extreme Sport',fans:0.1,india:4,score:25},{rank:54,name:'Sailing / Yachting',cat:'Water Sport',fans:0.12,india:2,score:18},
+    {rank:55,name:'Fencing',cat:'Combat',fans:0.1,india:1,score:15},{rank:56,name:'Canoe / Kayak',cat:'Water Sport',fans:0.08,india:2,score:12},
+    {rank:57,name:'Artistic Swimming',cat:'Aquatics',fans:0.06,india:1,score:10},{rank:58,name:'Water Polo',cat:'Aquatics',fans:0.1,india:1,score:12},
+    {rank:59,name:'Equestrian',cat:'Equestrian',fans:0.25,india:3,score:20},{rank:60,name:'Netball',cat:'Team',fans:0.2,india:1,score:15},
+    {rank:61,name:'Softball',cat:'Team',fans:0.15,india:1,score:12},{rank:62,name:'Lacrosse',cat:'Team',fans:0.12,india:1,score:10},
+    {rank:63,name:'Polo',cat:'Equestrian',fans:0.05,india:5,score:18},{rank:64,name:'BMX Racing',cat:'Cycling',fans:0.12,india:2,score:15},
+    {rank:65,name:'Mountain Biking',cat:'Cycling',fans:0.15,india:2,score:18},{rank:66,name:'Track Cycling',cat:'Cycling',fans:0.2,india:3,score:20},
+    {rank:67,name:'Rhythmic Gymnastics',cat:'Gymnastics',fans:0.18,india:2,score:18},{rank:68,name:'Trampoline',cat:'Gymnastics',fans:0.05,india:1,score:10},
+    {rank:69,name:'Mallakhamb',cat:'Traditional Indian',fans:0.01,india:8,score:30},{rank:70,name:'Futsal',cat:'Team',fans:0.3,india:5,score:28},
+    {rank:71,name:'Floorball',cat:'Team',fans:0.1,india:1,score:10},{rank:72,name:'Gaelic Football',cat:'Team',fans:0.05,india:1,score:8},
+    {rank:73,name:'Hurling',cat:'Team',fans:0.05,india:1,score:8},{rank:74,name:'Australian Rules Football',cat:'Team',fans:0.1,india:1,score:10},
+    {rank:75,name:'Sumo Wrestling',cat:'Combat',fans:0.08,india:5,score:22},{rank:76,name:'Alpine Skiing',cat:'Winter Sport',fans:0.25,india:1,score:12},
+    {rank:77,name:'Figure Skating',cat:'Winter Sport',fans:0.35,india:3,score:20},{rank:78,name:'Biathlon',cat:'Winter Sport',fans:0.15,india:1,score:12},
+    {rank:79,name:'Cross-Country Skiing',cat:'Winter Sport',fans:0.2,india:1,score:8},{rank:80,name:'Curling',cat:'Winter Sport',fans:0.12,india:1,score:12},
+    {rank:81,name:'Speed Skating',cat:'Winter Sport',fans:0.15,india:1,score:12},{rank:82,name:'Luge',cat:'Winter Sport',fans:0.08,india:1,score:10},
+    {rank:83,name:'Bobsleigh',cat:'Winter Sport',fans:0.1,india:1,score:10},{rank:84,name:'Snowboard',cat:'Winter Sport',fans:0.2,india:2,score:15},
+    {rank:85,name:'Ski Jumping',cat:'Winter Sport',fans:0.18,india:1,score:10},{rank:86,name:'Short Track Speed Skating',cat:'Winter Sport',fans:0.12,india:1,score:12},
+    {rank:87,name:'Freestyle Skiing',cat:'Winter Sport',fans:0.15,india:1,score:10},{rank:88,name:'Nordic Combined',cat:'Winter Sport',fans:0.1,india:1,score:8},
+    {rank:89,name:'Ice Dancing',cat:'Winter Sport',fans:0.2,india:2,score:15},{rank:90,name:'Bandy',cat:'Winter Sport',fans:0.05,india:1,score:5},
+    {rank:91,name:'Para Athletics',cat:'Para Sport',fans:0.1,india:8,score:28},{rank:92,name:'Blind Cricket',cat:'Para Sport',fans:0.02,india:8,score:25},
+    {rank:93,name:'Gatka',cat:'Traditional Indian',fans:0.01,india:10,score:25},{rank:94,name:'Silambam',cat:'Traditional Indian',fans:0.01,india:6,score:20},
+    {rank:95,name:'Kalaripayattu',cat:'Traditional Indian',fans:0.01,india:8,score:22},{rank:96,name:'Arm Wrestling',cat:'Strength Sport',fans:0.08,india:5,score:18},
+    {rank:97,name:'Yoga Asana Sport',cat:'Traditional Indian',fans:0.05,india:15,score:20},{rank:98,name:'Kho Kho (International)',cat:'Traditional Indian',fans:0.02,india:15,score:30},
+    {rank:99,name:'Kabaddi (Beach)',cat:'Traditional Indian',fans:0.01,india:10,score:20},{rank:100,name:'Tchoukball',cat:'Team',fans:0.03,india:1,score:8},
   ];
   const filtered = filter ? sports.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()) || s.cat.toLowerCase().includes(filter.toLowerCase())) : sports;
   // Store filtered list globally so onclick index always resolves correctly
@@ -727,10 +752,20 @@ let _sportsDbData = [];
 function openSportModal(filteredIdx) {
   const s = (window._currentSportsList || [])[filteredIdx];
   if(!s) return;
-  // Cross-reference prediction data
-  const pd = predData.find(p => p.sport.toLowerCase().includes(s.name.toLowerCase().split(' ')[0]));
-  // Cross-reference India rankings
-  const ir = indiaTop50.find(r => r.sport.toLowerCase().includes(s.name.toLowerCase().split(' ')[0]));
+  // Strip parentheticals and trailing slash-variants for clean matching
+  const stripP = str => str.toLowerCase().replace(/\s*\([^)]*\)/g,'').replace(/\s*\/.*$/,'').trim();
+  const sClean = stripP(s.name);
+  // Cross-reference India rankings — exact or startsWith only (prevents "Track" matching "Athletics (Track & Field)")
+  const ir = indiaTop50.find(r => {
+    const rc = stripP(r.sport);
+    return rc === sClean || sClean.startsWith(rc + ' ') || rc.startsWith(sClean + ' ');
+  });
+  // Cross-reference prediction data — same robust matching
+  const pd = predData.find(p => {
+    const pc = stripP(p.sport);
+    return pc === sClean || sClean.startsWith(pc + ' ') || pc.startsWith(sClean + ' ') ||
+      (sClean.length >= 7 && pc.includes(sClean)) || (pc.length >= 7 && sClean.includes(pc));
+  });
   const isHorseRacing = s.name.toLowerCase().includes('horse');
   const legalText = isHorseRacing ? '⚠️ HIGH LEGAL RISK – consult specialist gaming lawyer before any inclusion on prediction platform' : 'FULLY LEGAL for free-to-play predictions under Online Gaming Act 2025';
   const legalClass = isHorseRacing ? 'caution' : 'safe';
@@ -779,7 +814,8 @@ function showPanel(name) {
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('panel-' + name).classList.add('active');
   document.querySelectorAll('.nav-tab').forEach(t => {
-    if(t.textContent.toLowerCase().includes(name.slice(0,4))) t.classList.add('active');
+    const oc = t.getAttribute('onclick') || '';
+    if(oc.includes("'" + name + "'")) t.classList.add('active');
   });
 }
 
